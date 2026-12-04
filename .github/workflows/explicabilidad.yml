@@ -1,0 +1,42 @@
+name: Validar y publicar el tablero
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - name: Validar el contrato
+        run: python tools/validar_contrato_transparencia.py tablero/investing_ai_transparencia.json
+      - name: Comprobar que el tablero lleva los mismos datos
+        run: python tools/comprobar_tablero.py tablero/investing_ai_transparencia.json tablero/09_Tablero_Transparencia_InvestingAI.html
+      - name: Preparar el sitio
+        run: |
+          mkdir _sitio
+          cp -r index.html tablero _sitio/
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5
+        with:
+          path: _sitio
+  publicar:
+    needs: validar
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5
