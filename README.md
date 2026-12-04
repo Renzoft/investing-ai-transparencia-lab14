@@ -5,13 +5,15 @@ Alumno: Munayco Vivanco Renzo Alexander.
 
 Material educativo. No es asesoría de inversión.
 
+**Tablero en línea:** https://renzoft.github.io/investing-ai-transparencia-lab14/
+
 ## Contenido
 
 - `tablero/`: el tablero (un solo archivo HTML) y sus datos (`investing_ai_transparencia.json`).
 - `tools/`: validador del contrato y comprobación de que el tablero lleva esos datos.
 - `.github/workflows/explicabilidad.yml`: valida y publica en GitHub Pages.
 
-Para publicar: en Settings → Pages, elegir "GitHub Actions" como fuente.
+Cada `push` a `main` valida y vuelve a publicar (fuente de Pages: GitHub Actions).
 
 ## Créditos
 
